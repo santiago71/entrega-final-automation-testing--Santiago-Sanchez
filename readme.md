@@ -53,6 +53,24 @@ El proyecto fue desarrollado siguiendo buenas prácticas de automatización QA, 
 
 - Para ejecutar todas las pruebas (pytest -v)
 
+- Para ejecutar una pruaba especifica pytest -v test/test_api.py
+
+## Reportes
+
+El proyecto genera un reporte HTML utilizando pytest-html.
+
+Para visualizarlo:
+
+1. Ejecutar las pruebas.
+2. Abrir el archivo `report.html`.
+3. Allí se podrá visualizar:
+   - Estado de cada prueba (PASSED/FAILED).
+   - Capturas de pantalla.
+   - Tiempo de ejecución.
+   - Detalle de errores en caso de fallo.
+
+Cuando las pruebas se ejecutan mediante GitHub Actions, el reporte también queda disponible como un Artifact para su descarga.
+
 ## Estructura del proyecto
 
 ```text
