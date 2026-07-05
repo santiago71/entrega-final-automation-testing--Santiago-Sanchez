@@ -46,4 +46,10 @@ class LoginPage(BasePage):
         
     def get_error_message(self):
         
-        return self.get_text(self.ERROR_MESSAGE)        
+        return self.get_text(self.ERROR_MESSAGE)     
+    
+    def is_login_succesful(self):
+        
+        return ("inventory.html" in self.get_current_url())
+    
+    

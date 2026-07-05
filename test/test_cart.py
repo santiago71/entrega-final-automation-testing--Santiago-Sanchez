@@ -34,12 +34,8 @@ def test_products_inventory_and_cart(inventory_page):
 
         assert inventory_info == product
 
-        inventory_page.take_screenshot("products_added_to_cart")
-
-    inventory_page.open_cart()
-
-    cart_page = CartPage(inventory_page.driver)
-
+    cart_page = inventory_page.open_cart()
+    
     cart_products = cart_page.get_cart_products()
 
     cart_page.take_screenshot("cart_products")

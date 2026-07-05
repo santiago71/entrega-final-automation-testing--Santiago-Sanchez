@@ -13,7 +13,7 @@ def test_login(login_p, user):
 
         login_p.take_screenshot("login exitoso")
 
-        assert "inventory.html" in login_p.driver.current_url
+        assert login_p.is_login_succesful()
 
     else:
 
@@ -22,3 +22,4 @@ def test_login(login_p, user):
         actual_error = login_p.get_error_message()
 
         assert (user["error_message"] in actual_error)
+        

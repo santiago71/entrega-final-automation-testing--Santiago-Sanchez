@@ -35,3 +35,9 @@ class BasePage:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
         self.driver.save_screenshot(f"screenshots/{name}_{timestamp}.png")
+
+    def get_current_url(self):
+        
+        return self.driver.current_url
+    
+    

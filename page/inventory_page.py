@@ -1,7 +1,6 @@
 from selenium.webdriver.common.by import By
 from page.base_page import BasePage
 from page.cart_page import CartPage
-from page.login_page import LoginPage
 
 
 class InventoryPage(BasePage):
@@ -38,7 +37,11 @@ class InventoryPage(BasePage):
 
     def add_first_product(self):
 
-        self.find_elements(self.ADD_TO_CART_BUTTONS)[0].click()
+        buttons = self.find_elements(self.ADD_TO_CART_BUTTONS)
+
+        if buttons:
+            
+            buttons[0].click()
 
     def get_cart_badge(self):
 
@@ -56,11 +59,11 @@ class InventoryPage(BasePage):
 
     def button_menu(self):
 
-        return self.find_element(self.MENU).is_displayed
+        return self.find_element(self.MENU).is_displayed()
 
     def filtro_visible(self):
 
-        return self.find_element(self.FILTRO).is_displayed
+        return self.find_element(self.FILTRO).is_displayed()
 
     def add_product_to_cart(self, product_name):
 
@@ -85,11 +88,7 @@ class InventoryPage(BasePage):
             name = product.find_element(*self.PRODUCT_NAME).text
 
             if name == product_name:
-                
+
                 price = product.find_element(*self.PRODUCT_PRICE).text
 
-                product.find_element(*self.PRODUCT_PRICE).text
-
                 return {"name": name, "price": price}
-            
-        
