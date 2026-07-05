@@ -52,3 +52,34 @@ El proyecto fue desarrollado siguiendo buenas prácticas de automatización QA, 
  - Consiste en validar que se pueda realizar un inicio de sesion exitoso
 
 - Para ejecutar todas las pruebas (pytest -v)
+
+## Estructura del proyecto
+
+```text
+Proyecto POM
+│
+├── page/
+│   ├── base_page.py
+│   ├── login_page.py
+│   ├── inventory_page.py
+│   └── cart_page.py
+│
+├── test/
+│   ├── test_login.py
+│   ├── test_inventory.py
+│   ├── test_cart.py
+│   └── test_api.py
+│
+├── utils/
+│   ├── assertions.py
+│   ├── data_reader.py
+│   └── logger.py
+│
+├── data/
+│
+├── screenshots/
+│
+├── logs/
+│
+└── .github/workflows/
+```
