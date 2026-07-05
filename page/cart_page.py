@@ -1,6 +1,6 @@
 from selenium.webdriver.common.by import By
 from page.base_page import BasePage
-
+from utils.logger import logger
 
 class CartPage(BasePage):
 
@@ -12,11 +12,17 @@ class CartPage(BasePage):
 
     def get_first_cart_product(self):
 
-        return self.driver.find_elements(*self.PRODUCT_NAME)[0].text
+        product = self.driver.find_elements(*self.PRODUCT_NAME)[0].text
+
+        logger.info(f"Primer producto del carrito: {product}")
+
+        return product
 
     def get_cart_products(self):
 
         items = self.find_elements(self.CART_ITEMS)
+
+        logger.info(f"Se encontraron {len(items)} productos en el carrito")
 
         products = []
 
@@ -26,7 +32,9 @@ class CartPage(BasePage):
 
             price = item.find_element(*self.PRODUCT_PRICE).text
 
-            products.append({"name": name, "price": price})
+            logger.info(f"Producto: {name} | Precio: {price}")
+
+            products.append({"name": name,"price": price})
 
         return products
                    

@@ -1,7 +1,7 @@
 from selenium.webdriver.common.by import By
 from page.base_page import BasePage
 from page.cart_page import CartPage
-
+from utils.logger import logger
 
 class InventoryPage(BasePage):
 
@@ -33,9 +33,15 @@ class InventoryPage(BasePage):
 
     def get_products(self):
 
-        return self.find_elements(self.PRODUCTS)
+        products = self.find_elements(self.PRODUCTS)
+
+        logger.info(f"Se encontraron {len(products)} productos en el inventario")
+
+        return products
 
     def add_first_product(self):
+        
+        logger.info("Agregando el primer producto al carrito")
 
         buttons = self.find_elements(self.ADD_TO_CART_BUTTONS)
 
@@ -49,8 +55,14 @@ class InventoryPage(BasePage):
 
     def open_cart(self):
 
+        logger.info("Abriendo carrito")
+
         self.click(self.CART_BUTTON)
+
         self.wait.until(lambda d: "/cart.html" in d.current_url)
+
+        logger.info("Carrito abierto correctamente")
+
         return CartPage(self.driver)
 
     def get_first_product_title(self):
@@ -66,10 +78,14 @@ class InventoryPage(BasePage):
         return self.find_element(self.FILTRO).is_displayed()
 
     def add_product_to_cart(self, product_name):
+        
+        logger.info(f"Buscando producto: {product_name}")
 
         products = self.get_products()
 
         for product in products:
+            
+            logger.info(f"Agregando producto al carrito: {product_name}")
 
             name = product.find_element(*self.PRODUCT_NAME).text
 
@@ -78,8 +94,14 @@ class InventoryPage(BasePage):
                 product.find_element(*self.ADD_TO_CART_BUTTONS).click()
 
                 break
+            
+        else:
+
+            logger.warning(f"No se encontró el producto: {product_name}")
 
     def get_product_info(self, product_name):
+        
+        logger.info(f"Obteniendo información del producto: {product_name}")
 
         products = self.get_products()
 
@@ -90,5 +112,7 @@ class InventoryPage(BasePage):
             if name == product_name:
 
                 price = product.find_element(*self.PRODUCT_PRICE).text
+                
+                logger.info(f"Producto encontrado: {name} | Precio: {price}")
 
                 return {"name": name, "price": price}

@@ -41,7 +41,7 @@ def test_create_user():
     body = {
         "name": "Santiago",
         "email": "smsr.1994@gmail.com",
-        "password": "123456789"
+        "password": "123456789*"
     }
 
     response = requests.post("https://reqres.in/api/users", headers=headers,json=body)

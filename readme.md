@@ -1,4 +1,4 @@
-# Proyecto de Automatización QA con Selenium y Pytest
+# Automation Framework - Selenium & API Testing
 
 ## Propósito del Proyecto
 
@@ -12,6 +12,7 @@ Las pruebas automatizadas validan distintos comportamientos de la aplicación, e
 - Agregado de productos al carrito
 - Validación de navegación entre páginas
 - Verificación de títulos y contenido visual
+- Pruebas de API REST
 
 El proyecto fue desarrollado siguiendo buenas prácticas de automatización QA, utilizando fixtures reutilizables y waits explícitos para mejorar la estabilidad de las pruebas.
 

@@ -1,20 +1,18 @@
 import os
-
 from datetime import datetime
-
 import pytest
 import pytest_html
-
+from utils.logger import logger
 from selenium import webdriver
-
 from page.login_page import LoginPage
 from page.inventory_page import InventoryPage
-
 from utils.data_reader import read_csv
 
 
 @pytest.fixture
 def driver():
+
+    logger.info("Inicializando ChromeDriver")
 
     options = webdriver.ChromeOptions()
 
@@ -24,7 +22,11 @@ def driver():
 
     driver = webdriver.Chrome(options=options)
 
+    logger.info("ChromeDriver iniciado correctamente")
+
     yield driver
+
+    logger.info("Cerrando navegador")
 
     driver.quit()
 
@@ -50,9 +52,29 @@ def inventory_page(driver):
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
 
+    if call.when == "call":
+
+        logger.info("=" * 60)
+
+        logger.info(f"Iniciando test: {item.name}")
+
     outcome = yield
 
     report = outcome.get_result()
+    
+    if report.when == "call":
+
+        if report.passed:
+
+            logger.info(f"Test finalizado correctamente: {item.name}")
+
+    elif report.failed:
+
+        logger.error(f"Test fallido: {item.name}")
+
+    elif report.skipped:
+
+        logger.warning(f"Test omitido: {item.name}")
 
     extra = getattr(report, "extras", [])
 
@@ -71,6 +93,8 @@ def pytest_runtest_makereport(item, call):
             screenshot_name = f"screenshots/" f"{item.name}_{status}_{timestamp}.png"
 
             driver.save_screenshot(screenshot_name)
+            
+            logger.info(f"Captura guardada: {screenshot_name}")
 
             if os.path.exists(screenshot_name):
 
