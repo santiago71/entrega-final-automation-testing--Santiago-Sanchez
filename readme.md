@@ -13,6 +13,7 @@ Las pruebas automatizadas validan distintos comportamientos de la aplicación, e
 - Validación de navegación entre páginas
 - Verificación de títulos y contenido visual
 - Pruebas de API REST
+- Escenarios BDD con pytest-bdd
 
 El proyecto fue desarrollado siguiendo buenas prácticas de automatización QA, utilizando fixtures reutilizables y waits explícitos para mejorar la estabilidad de las pruebas.
 
